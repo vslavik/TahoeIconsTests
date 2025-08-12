@@ -68,7 +68,6 @@
 				B224CB812E45E2B900F4CB94 /* Sources */,
 				B224CB822E45E2B900F4CB94 /* Frameworks */,
 				B224CB832E45E2B900F4CB94 /* Resources */,
-				B2061EFA2E4615EF00A526A6 /* Fixup pre-Tahoe icon */,
 			);
 			buildRules = (
 			);
@@ -126,34 +125,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		B2061EFA2E4615EF00A526A6 /* Fixup pre-Tahoe icon */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/IconTests/AppIcon.icon",
-				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
-				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Assets.car",
-			);
-			name = "Fixup pre-Tahoe icon";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/fixup-done.$(FULL_PRODUCT_NAME)",
-				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
-				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Assets.car",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "actool ${SRCROOT}/IconTests/AppIcon.icon --compile ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH} --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target ${MACOSX_DEPLOYMENT_TARGET} --platform macosx --output-partial-info-plist /dev/null --enable-icon-stack-fallback-generation=disabled\n\n/usr/libexec/PlistBuddy -c \"Set :CFBundleIconFile AppIconGood\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n\ntouch \"${DERIVED_FILE_DIR}/fixup-done.${FULL_PRODUCT_NAME}\"\n\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		B224CB812E45E2B900F4CB94 /* Sources */ = {
@@ -289,7 +260,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_OTHER_FLAGS = "--enable-icon-stack-fallback-generation=disabled";
 				CODE_SIGN_ENTITLEMENTS = IconTests/IconTests.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -319,7 +291,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_OTHER_FLAGS = "--enable-icon-stack-fallback-generation=disabled";
 				CODE_SIGN_ENTITLEMENTS = IconTests/IconTests.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
